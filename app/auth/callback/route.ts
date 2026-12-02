@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
       return redirect(request, "/login?error=not_authorized");
     }
     await writeAccessAudit(user.id, "login", { email: user.email.toLowerCase() });
-    return redirect(request, "/login?setup=1");
+    return redirect(request, "/");
   } catch {
     return redirect(request, "/login?error=callback_failed");
   }
@@ -52,14 +52,6 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const supabase = await createAuthServerClient();
-    if (body.action === "set_password") {
-      const { data: { user }, error } = await supabase.auth.getUser();
-      if (error || !user || !(await authorize(user))) return fail("先にメール認証を完了してください。", 401);
-      if (typeof body.password !== "string" || body.password.length < 12 || body.password.length > 72 || !/[A-Za-z]/.test(body.password) || !/[0-9]/.test(body.password)) return fail("パスワードは英字・数字を含む12〜72文字にしてください。");
-      const result = await supabase.auth.updateUser({ password: body.password });
-      if (result.error) return fail("パスワードを設定できませんでした。新しい認証メールから再度お試しください。");
-      return NextResponse.json({ ok: true });
-    }
     if (body.action !== "login" || typeof body.email !== "string" || typeof body.password !== "string") return fail("入力内容をご確認ください。");
     const { data, error } = await supabase.auth.signInWithPassword({ email: body.email.trim().toLowerCase(), password: body.password });
     if (error || !data.user) return fail(error?.status === 429 ? "試行回数の上限に達しました。時間をおいて再度お試しください。" : "メールアドレスまたはパスワードをご確認ください。", error?.status === 429 ? 429 : 401);
