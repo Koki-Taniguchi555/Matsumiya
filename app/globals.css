@@ -253,3 +253,19 @@ input::placeholder{color:transparent}
 .manualChecklist label{display:flex;align-items:center;gap:8px;padding:6px 0;font-weight:400}
 .manualChecklist input[type=checkbox]{width:18px;height:18px;flex:none}
 @media(max-width:700px){.manualToc{grid-template-columns:1fr}.manualFlow span{font-size:12px}.manualTopic .panelTitle h2{min-width:0;flex-basis:100%}}
+
+/* Movement reporting */
+.historyReportFilters{border:1px solid #d2dce4;background:#f6f9fb;padding:14px;margin:12px 0}
+.historyReportFilters h3{font-size:14px;margin:0 0 10px}
+.historyReportGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+.historyReportGrid label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;min-width:0}
+.historyReportGrid input,.historyReportGrid select{width:100%;min-width:0}
+.historyReportTotals{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.historyReportTotals strong,.historyReportTotals span{padding:8px 12px;border:1px solid #c9d6df;background:#f2f6f9;border-radius:3px}
+.historyReportToolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.historyReportToolbar .masterTabs{margin:0}
+.historyReportDimensions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #ccd9e2;margin-bottom:12px}
+.historyReportDimensions label{display:flex;align-items:center;gap:5px;font-weight:400}
+.historyReportDimensions input[type=checkbox]{width:16px;height:16px}
+.historyReportTotalRow td{font-weight:bold;background:#e7eef4}
+.historyReport .tableWrap{max-width:100%;overflow:auto}
