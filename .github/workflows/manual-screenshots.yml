@@ -1,0 +1,49 @@
+name: Generate manual screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/manual-screenshots.yml'
+      - 'scripts/capture-manual.cjs'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manual-screenshots
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install capture dependencies
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Capture isolated sample screens
+        run: |
+          mv middleware.ts /tmp/manual-capture-middleware.ts
+          trap 'mv /tmp/manual-capture-middleware.ts middleware.ts' EXIT
+          npm run dev -- --hostname 127.0.0.1 --port 3000 > /tmp/manual-next.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000 >/dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/capture-manual.cjs
+          test "$(find public/manual -name '*.jpg' | wc -l)" -eq 12
+      - name: Save screenshot assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/manual
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update operation manual screenshots"
+          git pull --rebase origin main
+          git push origin HEAD:main
