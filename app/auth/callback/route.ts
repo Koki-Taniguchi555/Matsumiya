@@ -32,13 +32,15 @@ async function authorize(user: User) {
   const { data: profile, error: profileError } = await adminClient().from("app_user_profiles").select("user_id").eq("user_id", user.id).maybeSingle();
   if (profileError) throw profileError;
   let allowed = !!profile || await provisionInitialAdmin(user.id, user.email);
-  // Explicitly approved demo user; provision only after verified email authentication.
-  if (!allowed && user.email_confirmed_at && user.email.trim().toLowerCase() === "someya@matsumiya-gas.com") {
+  // Explicitly approved demo users; provision only after verified email authentication.
+  const email = user.email.trim().toLowerCase();
+  const approvedRole = email === "nakano@matsumiya-gas.com" || email === "gotoh@matsumiya-gas.com" ? "admin" : email === "someya@matsumiya-gas.com" ? "viewer" : null;
+  if (!allowed && user.email_confirmed_at && approvedRole) {
     const db = adminClient();
-    const { data: inserted, error: insertError } = await db.from("app_user_profiles").upsert({ user_id: user.id, email: user.email.trim().toLowerCase(), role: "viewer", branch_id: null }, { onConflict: "user_id", ignoreDuplicates: true }).select("user_id");
+    const { data: inserted, error: insertError } = await db.from("app_user_profiles").upsert({ user_id: user.id, email, role: approvedRole, branch_id: null }, { onConflict: "user_id", ignoreDuplicates: true }).select("user_id");
     if (insertError) throw insertError;
     if (inserted?.length) {
-      const audit = await db.from("app_access_audit_logs").insert({ user_id: user.id, event_type: "role_assigned", details: { role: "viewer", source: "requested_demo_access" } });
+      const audit = await db.from("app_access_audit_logs").insert({ user_id: user.id, event_type: "role_assigned", details: { role: approvedRole, source: "requested_demo_access" } });
       if (audit.error) throw audit.error;
     }
     allowed = true;
