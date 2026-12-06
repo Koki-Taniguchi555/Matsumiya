@@ -24,7 +24,6 @@ export default function OperationManual({ kind, navigate }: { kind: "daily" | "m
  const [missing, setMissing] = useState<Record<string, boolean>>({});
  const title = kind === "daily" ? "日常業務マニュアル" : "月次業務マニュアル";
  const flow = kind === "daily" ? ["容器移動・CSV取込","エラー訂正","紙伝票照合","売上候補確認","台帳・履歴確認"] : ["棚卸・差異確認","対象月の実績確認","使用料確定","請求内容確認","月次帳票出力"];
- const checklist = kind === "daily" ? ["実際の処理日と営業所・取引先を確認した","CSVの取込結果・エラー・確認事項を確認した","紙伝票と実績が一致し、保留を確認した","出荷の売上候補を確認し、未確認明細を把握した","台帳・履歴の登録結果を確認した"] : ["対象月と対象営業所を確認した","棚卸差異・耐圧期限・移動の未処理を確認した","使用料の明細と金額を確定前に確認した","得意先別の請求内容・売上候補を確認した","必要なCSVを保存した"];
  return <div className="operationManual">
    <div className="crumb">業務メニュー　&gt;　操作マニュアル　&gt;　{title}</div>
    <h1>{title}</h1>
@@ -42,6 +41,5 @@ export default function OperationManual({ kind, navigate }: { kind: "daily" | "m
      <div className="manualCompletion"><b>完了の目安</b><p>{topic.done}</p></div>
      {topic.caution && <div className="manualCaution"><b>注意事項</b><p>{topic.caution}</p></div>}
    </div></section>)}
-   <section className="legacyPanel manualChecklist"><h2>業務完了チェック</h2><div className="manualPanelBody"><p className="instruction">確認用のチェックリストです。チェック内容は業務データに保存されません。</p>{checklist.map(item=><label key={item}><input type="checkbox"/>{item}</label>)}</div></section>
  </div>;
 }
