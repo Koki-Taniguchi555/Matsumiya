@@ -224,35 +224,43 @@ input::placeholder{color:transparent}
 
 .ledgerInspectionAlert{border-color:#d9ad63;border-left:4px solid #c88a28}.ledgerInspectionAlert .panelTitle{background:#fff3d9;color:#805417}.ledgerInspectionAlert .instruction{color:#805417;font-weight:600}.ledgerInspectionAlert .instruction small{font-weight:400}.inspectionOverdue{color:#b42318}
 
-/* Operation manuals */
-.operationManual{max-width:1200px;line-height:1.75}
-.operationManual h1{margin-bottom:18px}
-.operationManual h2{line-height:1.45}
-.operationManual p{margin:8px 0}
-.manualFlow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.manualFlow span{display:inline-flex;align-items:center;gap:7px;border:1px solid #b9c8d3;border-radius:4px;padding:8px 12px;background:#f4f8fb;font-weight:600;color:#243e58}
-.manualFlow span b{display:grid;place-items:center;background:#344f67;color:white;width:24px;height:24px;border-radius:50%;font-size:12px}
-.manualNote{padding:10px 12px;border-left:3px solid #607c92;background:#edf3f7;color:#344b60;font-size:13px}
-.manualToc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:10px 0}
-.manualToc a{display:block;color:#204d73;text-decoration:none;padding:9px 12px;background:#f7fafc;border:1px solid #d5dfe6;border-radius:4px}
+/* Operation manuals: independent inner gutters and responsive, uncropped figures */
+.operationManual{width:100%;max-width:1200px;min-width:0;line-height:1.85;overflow-wrap:anywhere}
+.operationManual h1{margin-bottom:24px}
+.operationManual .legacyPanel{min-width:0;margin-bottom:28px;overflow:visible}
+.operationManual .manualPanelBody{padding:24px 28px 28px;min-width:0}
+.operationManual .manualPanelBody>*{min-width:0}
+.operationManual h2{line-height:1.5}
+.operationManual .legacyPanel>h2,.operationManual .panelTitle{border-radius:7px 7px 0 0;padding:18px 24px}
+.operationManual .manualPanelBody>p{margin:0 0 16px}
+.operationManual .manualPanelBody>h3{font-size:16px;margin:24px 0 12px;color:#243e58}
+.manualFlow{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 22px}
+.manualFlow span{display:inline-flex;align-items:center;gap:9px;max-width:100%;border:1px solid #b9c8d3;border-radius:6px;padding:10px 14px;background:#f4f8fb;font-weight:600;color:#243e58}
+.manualFlow span b{display:grid;place-items:center;flex:0 0 24px;background:#344f67;color:white;width:24px;height:24px;border-radius:50%;font-size:12px}
+.operationManual .manualNote{padding:14px 16px;border-left:3px solid #607c92;background:#edf3f7;color:#344b60;font-size:13px;margin:18px 0}
+.manualToc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:12px 0 0}
+.manualToc a{display:block;min-width:0;color:#204d73;text-decoration:none;padding:12px 15px;background:#f7fafc;border:1px solid #d5dfe6;border-radius:6px}
 .manualToc a:hover{text-decoration:underline;background:#eaf2f8}
-.manualTopic{scroll-margin-top:90px;margin-top:18px}
-.manualTopic .panelTitle{align-items:flex-start;gap:12px;flex-wrap:wrap}
-.manualTopic .panelTitle h2{flex:1;min-width:220px}
+.manualTopic{scroll-margin-top:90px;margin-top:24px}
+.manualTopic .panelTitle{align-items:center;gap:16px;flex-wrap:wrap}
+.manualTopic .panelTitle h2{flex:1 1 240px;min-width:0;font-size:16px}
+.manualTopic .panelTitle button{flex:0 0 auto;margin:0;max-width:100%;white-space:normal}
 .manualTopic .manualPath{font-size:13px;color:#506679;font-weight:600}
-.manualSteps{padding-left:26px;margin:14px 0}
-.manualSteps li{padding:5px 0 5px 4px}
+.manualSteps{padding:0 0 0 26px;margin:16px 0 24px}
+.manualSteps li{padding:5px 0 5px 6px;margin:0 0 6px}
 .manualSteps li::marker{font-weight:700;color:#254966}
-.manualFigure{margin:18px 0 14px}
-.manualFigure a{display:block;border:1px solid #c5d2dd;border-radius:4px;overflow:hidden;background:#f5f7f9}
-.manualFigure img{display:block;width:100%;height:auto;object-fit:contain}
-.manualFigure figcaption{color:#536879;font-size:12px;padding:5px 0}
-.manualCompletion,.manualCaution{padding:10px 14px;border-left:3px solid #658297;background:#f1f6f9;margin:12px 0}
+.manualFigure{display:block;min-width:0;max-width:100%;margin:24px 0}
+.manualFigure a{display:block;width:100%;max-width:100%;min-width:0;border:1px solid #c5d2dd;border-radius:6px;padding:12px;overflow:visible;background:#f5f7f9;cursor:zoom-in}
+.manualFigure img{display:block;width:100%;max-width:100%;min-width:0;height:auto!important;max-height:none!important;object-fit:contain;object-position:top center;margin:0 auto}
+.manualFigure figcaption{color:#536879;font-size:13px;line-height:1.7;padding:10px 2px 0}
+.manualFigure .manualImageLink{display:inline-block;width:auto;border:0;padding:0;margin-top:5px;background:none;color:#205f8b;text-decoration:underline;cursor:pointer}
+.manualCompletion,.manualCaution{padding:14px 18px;border-left:3px solid #658297;background:#f1f6f9;margin:18px 0 0}
 .manualCaution{border-left-color:#b08a3b;background:#fff9ed}
-.manualCompletion p,.manualCaution p{margin:4px 0}
-.manualChecklist label{display:flex;align-items:center;gap:8px;padding:6px 0;font-weight:400}
-.manualChecklist input[type=checkbox]{width:18px;height:18px;flex:none}
-@media(max-width:700px){.manualToc{grid-template-columns:1fr}.manualFlow span{font-size:12px}.manualTopic .panelTitle h2{min-width:0;flex-basis:100%}}
+.manualCompletion p,.manualCaution p{margin:6px 0 0}
+.manualChecklist label{display:flex;align-items:flex-start;gap:12px;padding:10px 0;font-weight:400}
+.manualChecklist input[type=checkbox]{width:18px;height:18px;flex:none;margin:5px 0 0}
+@media(max-width:700px){.operationManual .manualPanelBody{padding:18px 16px 22px}.operationManual .legacyPanel>h2,.operationManual .panelTitle{padding:14px 16px}.manualToc{grid-template-columns:1fr}.manualFlow span{font-size:12px}.manualTopic .panelTitle h2{flex-basis:100%}.manualFigure a{padding:6px}.manualSteps{padding-left:22px}.manualCompletion,.manualCaution{padding:12px 14px}}
+@media(max-width:400px){.operationManual .manualPanelBody{padding-inline:12px}.manualFlow span{width:100%}.manualFigure a{padding:4px}}
 
 /* Movement reporting */
 .historyReportFilters{border:1px solid #d2dce4;background:#f6f9fb;padding:14px;margin:12px 0}
