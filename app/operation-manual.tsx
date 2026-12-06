@@ -29,19 +29,19 @@ export default function OperationManual({ kind, navigate }: { kind: "daily" | "m
    <div className="crumb">業務メニュー　&gt;　操作マニュアル　&gt;　{title}</div>
    <h1>{title}</h1>
    <section className="legacyPanel manualIntro">
-     <h2>業務の流れ</h2><p>{kind === "daily" ? "日々の実績を正しく登録し、伝票照合と売上候補の確認まで行うための手順です。必要な照会・検査・マスタ登録も確認できます。" : "棚卸から使用料確定、請求確認、月次帳票出力までの手順です。対象月・締め日などは社内運用に従ってください。"}</p>
+     <h2>業務の流れ</h2><div className="manualPanelBody"><p>{kind === "daily" ? "日々の実績を正しく登録し、伝票照合と売上候補の確認まで行うための手順です。必要な照会・検査・マスタ登録も確認できます。" : "棚卸から使用料確定、請求確認、月次帳票出力までの手順です。対象月・締め日などは社内運用に従ってください。"}</p>
      <div className="manualFlow">{flow.map((item,i)=><span key={item}><b>{i+1}</b>{item}</span>)}</div>
      <p className="manualNote">簡易版・サンプルデータ用。画面画像は現行ソースを隔離環境で実行して撮影した操作例です。実際のデータや件数とは異なります。</p>
-     <h3>目次</h3><div className="manualToc">{topics.map((topic,i)=><a href={"#"+topic.id} key={topic.id}>{i+1}. {topic.title}</a>)}</div>
+     <h3>目次</h3><div className="manualToc">{topics.map((topic,i)=><a href={"#"+topic.id} key={topic.id}>{i+1}. {topic.title}</a>)}</div></div>
    </section>
    {topics.map((topic,i)=><section className="legacyPanel manualTopic" id={topic.id} key={topic.id}>
      <div className="panelTitle"><h2>{String(i+1).padStart(2,"0")}　{topic.title}</h2><button type="button" className="subtleButton" onClick={()=>navigate(topic.target)}>操作画面を開く</button></div>
-     <p className="manualPath">{topic.menu}</p><p>{topic.goal}</p>
+     <div className="manualPanelBody"><p className="manualPath">{topic.menu}</p><p>{topic.goal}</p>
      <ol className="manualSteps">{topic.steps.map(step=><li key={step}>{step}</li>)}</ol>
-     {!missing[topic.image] && <figure className="manualFigure"><a href={"/manual/"+topic.image+".jpg"} target="_blank" rel="noopener noreferrer"><img src={"/manual/"+topic.image+".jpg"} alt={topic.caption} loading="lazy" onError={()=>setMissing(current=>({...current,[topic.image]:true}))}/></a><figcaption>{topic.caption}　（クリックで拡大）</figcaption></figure>}
+     {missing[topic.image] ? <p className="manualNote">画面画像を読み込めませんでした。ページを再読み込みしてください。</p> : <figure className="manualFigure"><a href={"/manual/"+topic.image+".jpg"} target="_blank" rel="noopener noreferrer"><img src={"/manual/"+topic.image+".jpg"} alt={topic.caption} loading="lazy" onError={()=>setMissing(current=>({...current,[topic.image]:true}))}/></a><figcaption>{topic.caption}　<br/><a className="manualImageLink" href={"/manual/"+topic.image+".jpg"} target="_blank" rel="noopener noreferrer">元のサイズで画像を開く</a></figcaption></figure>}
      <div className="manualCompletion"><b>完了の目安</b><p>{topic.done}</p></div>
      {topic.caution && <div className="manualCaution"><b>注意事項</b><p>{topic.caution}</p></div>}
-   </section>)}
-   <section className="legacyPanel manualChecklist"><h2>業務完了チェック</h2><p className="instruction">確認用のチェックリストです。チェック内容は業務データに保存されません。</p>{checklist.map(item=><label key={item}><input type="checkbox"/>{item}</label>)}</section>
+   </div></section>)}
+   <section className="legacyPanel manualChecklist"><h2>業務完了チェック</h2><div className="manualPanelBody"><p className="instruction">確認用のチェックリストです。チェック内容は業務データに保存されません。</p>{checklist.map(item=><label key={item}><input type="checkbox"/>{item}</label>)}</div></section>
  </div>;
 }
